@@ -13,32 +13,6 @@
       "description": "Check firmware compatibility before installing.",
       "source": "https://github.com/ItsJokerZz/nexHEN",
       "checksum": "7ca88ac3bb30e45476188df820c33b652bb245baf06f8c910ea5a714c26e131b"
-    },
-    {
-      "id": "ps5-exporter",
-      "name": "ps5-exporter",
-      "filename": "ps5-exporter.elf",
-      "url": "https://github.com/Marice/ps5-exporter/releases/download/v0.3.2/ps5-exporter.elf",
-      "version": "v0.3.2",
-      "last_update": "2026-12-09",
-      "author": "Marice",
-      "category": "Monitoring & Debugging",
-      "description": "Prometheus exporter for PS5 system metrics.",
-      "source": "https://github.com/Marice/ps5-exporter",
-      "checksum": "89f73c67fd9e3ed0c8239bafb9aac89e3c4e3359ed07a5ae8595e44e7883b131"
-    },
-    {
-      "id": "ps5-homeassistant",
-      "name": "ps5-homeassistant",
-      "filename": "ps5-homeassistant.elf",
-      "url": "https://github.com/Marice/ps5-homeassistant/releases/download/v0.3.0/ps5-homeassistant.elf",
-      "version": "v0.3.0",
-      "last_update": "2026-10-23",
-      "author": "Marice",
-      "category": "Monitoring & Debugging",
-      "description": "Home Assistant integration via MQTT for PS5 monitoring and control.",
-      "source": "https://github.com/Marice/ps5-homeassistant",
-      "checksum": "4716f2e9f13bce2f914b1603ec37b175a6e2505c02201037c5f36bbbfbddb6c2"
     }
   ]
 }
