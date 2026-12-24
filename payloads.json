@@ -39,6 +39,19 @@
       "description": "Home Assistant integration via MQTT for PS5 monitoring and control.",
       "source": "https://github.com/Marice/ps5-homeassistant",
       "checksum": "4716f2e9f13bce2f914b1603ec37b175a6e2505c02201037c5f36bbbfbddb6c2"
+    },
+    {
+      "id": "garlic-worker-ps5",
+      "name": "Garlic Worker",
+      "filename": "garlic-worker-ps5.elf",
+      "url": "https://github.com/earthonion/garlic-worker/releases/download/v1.7.11/garlic-worker-ps5.elf",
+      "version": "v1.7.11",
+      "last_update": "2026-12-23",
+      "author": "earthonion",
+      "category": "Utilities & Tools",
+      "description": "PS5 save processing worker for garlicsaves.com.",
+      "source": "https://github.com/earthonion/garlic-worker",
+      "checksum": "b9bb5c393af4af7575a6291e9bf34745f04e83fc2c0c8fc9717beff8005d868f"
     }
   ]
 }
