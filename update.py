@@ -47,6 +47,43 @@ for index, old in enumerate(catalog["payloads"]):
         break
 else:
     catalog["payloads"].append(entry)
+# Garlic Worker: update only the PS5 release asset and keep other entries intact.
+try:
+    garlic_repo = "earthonion/garlic-worker"
+    garlic_release = json.loads(get(f"https://api.github.com/repos/{garlic_repo}/releases/latest", api=True))
+    if garlic_release["draft"] or garlic_release["prerelease"]:
+        raise ValueError("Not a stable Garlic Worker release")
+    garlic_assets = [a for a in garlic_release["assets"] if a["name"] == "garlic-worker-ps5.elf"]
+    if len(garlic_assets) != 1:
+        raise ValueError(f"Expected one Garlic Worker PS5 ELF, found {len(garlic_assets)}")
+    garlic_asset = garlic_assets[0]
+    garlic_url = garlic_asset["browser_download_url"]
+    if not garlic_url.startswith(f"https://github.com/{garlic_repo}/releases/download/"):
+        raise ValueError("Unexpected Garlic Worker download URL")
+    garlic_binary = get(garlic_url)
+    if not garlic_binary.startswith(b"\x7fELF") or len(garlic_binary) != garlic_asset["size"]:
+        raise ValueError("Invalid Garlic Worker ELF or size mismatch")
+    garlic_digest = hashlib.sha256(garlic_binary).hexdigest()
+    if garlic_asset.get("digest") and garlic_asset["digest"] != "sha256:" + garlic_digest:
+        raise ValueError("Garlic Worker upstream digest mismatch")
+    garlic_entry = {
+        "id": "garlic-worker-ps5", "name": "Garlic Worker", "filename": garlic_asset["name"],
+        "url": garlic_url, "version": garlic_release["tag_name"],
+        "last_update": garlic_release["published_at"][:10],
+        "author": "earthonion", "category": "Utilities & Tools",
+        "description": "PS5 save processing worker for garlicsaves.com.",
+        "source": f"https://github.com/{garlic_repo}", "checksum": garlic_digest
+    }
+    for index, old in enumerate(catalog["payloads"]):
+        if old["id"] == garlic_entry["id"]:
+            catalog["payloads"][index] = garlic_entry
+            break
+    else:
+        catalog["payloads"].append(garlic_entry)
+    print("Garlic Worker:", garlic_release["tag_name"])
+except Exception as exc:
+    print(f"::warning::Garlic Worker update skipped; previous entry preserved: {exc}")
+
 tmp = path.with_suffix(".tmp")
 tmp.write_text(json.dumps(catalog, indent=2) + "\n", encoding="utf-8")
 tmp.replace(path)
