@@ -5,14 +5,14 @@
       "id": "nexhen-ps5",
       "name": "nexHEN",
       "filename": "nexHEN-PS5.elf",
-      "url": "https://github.com/ItsJokerZz/nexHEN/releases/download/v1.10/nexHEN-PS5.elf",
-      "version": "v1.10",
-      "last_update": "2026-12-13",
+      "url": "https://github.com/ItsJokerZz/nexHEN/releases/download/v1.50/nexHEN-PS5.elf",
+      "version": "v1.50",
+      "last_update": "2026-12-25",
       "author": "ItsJokerZz",
       "category": "Homebrew",
       "description": "Check firmware compatibility before installing.",
       "source": "https://github.com/ItsJokerZz/nexHEN",
-      "checksum": "7ca88ac3bb30e45476188df820c33b652bb245baf06f8c910ea5a714c26e131b"
+      "checksum": "90696a2dbda2ba57f0bdc970d88da053cec2b0da5e3f30972ebf9c6ad87caf04"
     },
     {
       "id": "ps5-exporter",
@@ -44,14 +44,14 @@
       "id": "garlic-worker-ps5",
       "name": "Garlic Worker",
       "filename": "garlic-worker-ps5.elf",
-      "url": "https://github.com/earthonion/garlic-worker/releases/download/v1.7.12/garlic-worker-ps5.elf",
-      "version": "v1.7.12",
-      "last_update": "2026-12-24",
+      "url": "https://github.com/earthonion/garlic-worker/releases/download/v1.7.13/garlic-worker-ps5.elf",
+      "version": "v1.7.13",
+      "last_update": "2026-12-25",
       "author": "earthonion",
       "category": "Utilities & Tools",
       "description": "PS5 save processing worker for garlicsaves.com.",
       "source": "https://github.com/earthonion/garlic-worker",
-      "checksum": "c4e0d17d8ded2290b1502c602487eaa0e5cb88c030d4f7f434991980f28bac59"
+      "checksum": "c3f4c3f4a29ddfa9dbb93cd6e925becfa2ee9d69ab606f790e673e7424c928a1"
     }
   ]
 }
