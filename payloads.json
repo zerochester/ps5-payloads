@@ -44,14 +44,14 @@
       "id": "garlic-worker-ps5",
       "name": "Garlic Worker",
       "filename": "garlic-worker-ps5.elf",
-      "url": "https://github.com/earthonion/garlic-worker/releases/download/v1.7.13/garlic-worker-ps5.elf",
-      "version": "v1.7.13",
-      "last_update": "2026-12-25",
+      "url": "https://github.com/earthonion/garlic-worker/releases/download/v1.7.15/garlic-worker-ps5.elf",
+      "version": "v1.7.15",
+      "last_update": "2026-12-27",
       "author": "earthonion",
       "category": "Utilities & Tools",
       "description": "PS5 save processing worker for garlicsaves.com.",
       "source": "https://github.com/earthonion/garlic-worker",
-      "checksum": "c3f4c3f4a29ddfa9dbb93cd6e925becfa2ee9d69ab606f790e673e7424c928a1"
+      "checksum": "a59ec19b23f0812ff7b4b444e3206c2f1f9686ac8fb2766138f49cae4f32887a"
     }
   ]
 }
