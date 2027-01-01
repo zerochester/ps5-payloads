@@ -84,6 +84,49 @@ try:
 except Exception as exc:
     print(f"::warning::Garlic Worker update skipped; previous entry preserved: {exc}")
 
+# OpenLeonidaMenu: full player menu only (never the developer base).
+try:
+    leonida_repo = "jamesst20/OpenLeonidaMenu"
+    leonida_release = json.loads(get(f"https://api.github.com/repos/{leonida_repo}/releases/latest", api=True))
+    if not leonida_release["tag_name"].endswith("-menu"):
+        leonida_releases = json.loads(get(f"https://api.github.com/repos/{leonida_repo}/releases?per_page=30", api=True))
+        leonida_release = max(
+            (r for r in leonida_releases if not r["draft"] and not r["prerelease"] and r["tag_name"].endswith("-menu")),
+            key=lambda r: r["published_at"]
+        )
+    if leonida_release["draft"] or leonida_release["prerelease"]:
+        raise ValueError("Not a stable full menu release")
+    leonida_assets = [a for a in leonida_release["assets"] if a["name"].lower().startswith("openleonidamenu") and a["name"].lower().endswith(".elf")]
+    if len(leonida_assets) != 1:
+        raise ValueError(f"Expected one OpenLeonidaMenu ELF, found {len(leonida_assets)}")
+    leonida_asset = leonida_assets[0]
+    leonida_url = leonida_asset["browser_download_url"]
+    if not leonida_url.startswith(f"https://github.com/{leonida_repo}/releases/download/"):
+        raise ValueError("Unexpected OpenLeonidaMenu download URL")
+    leonida_binary = get(leonida_url)
+    if not leonida_binary.startswith(b"\x7fELF") or len(leonida_binary) != leonida_asset["size"]:
+        raise ValueError("Invalid OpenLeonidaMenu ELF or size mismatch")
+    leonida_digest = hashlib.sha256(leonida_binary).hexdigest()
+    if leonida_asset.get("digest") and leonida_asset["digest"] != "sha256:" + leonida_digest:
+        raise ValueError("OpenLeonidaMenu upstream digest mismatch")
+    leonida_entry = {
+        "id": "openleonidamenu", "name": "OpenLeonidaMenu", "filename": leonida_asset["name"],
+        "url": leonida_url, "version": leonida_release["tag_name"],
+        "last_update": leonida_release["published_at"][:10],
+        "author": "jamesst20", "category": "Games",
+        "description": "Full story-mode menu for Miami Simulator 6 on PS5. Single player only.",
+        "source": f"https://github.com/{leonida_repo}", "checksum": leonida_digest
+    }
+    for index, old in enumerate(catalog["payloads"]):
+        if old["id"] == leonida_entry["id"]:
+            catalog["payloads"][index] = leonida_entry
+            break
+    else:
+        catalog["payloads"].append(leonida_entry)
+    print("OpenLeonidaMenu:", leonida_release["tag_name"])
+except Exception as exc:
+    print(f"::warning::OpenLeonidaMenu update skipped; previous entry preserved: {exc}")
+
 tmp = path.with_suffix(".tmp")
 tmp.write_text(json.dumps(catalog, indent=2) + "\n", encoding="utf-8")
 tmp.replace(path)
