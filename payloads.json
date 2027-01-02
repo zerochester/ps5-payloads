@@ -56,15 +56,15 @@
     {
       "id": "openleonidamenu",
       "name": "OpenLeonidaMenu",
-      "filename": "OpenLeonidaMenu-v0.8.1-f03d22a82.elf",
-      "url": "https://github.com/jamesst20/OpenLeonidaMenu/releases/download/v0.8.1-menu/OpenLeonidaMenu-v0.8.1-f03d22a82.elf",
-      "version": "v0.8.1-menu",
-      "last_update": "2026-12-31",
+      "filename": "OpenLeonidaMenu-v0.8.3-08654e2.elf",
+      "url": "https://github.com/jamesst20/OpenLeonidaMenu/releases/download/v0.8.3-menu/OpenLeonidaMenu-v0.8.3-08654e2.elf",
+      "version": "v0.8.3-menu",
+      "last_update": "2027-01-01",
       "author": "jamesst20",
       "category": "Games",
       "description": "Full story-mode menu for Miami Simulator 6 on PS5. Single player only.",
       "source": "https://github.com/jamesst20/OpenLeonidaMenu",
-      "checksum": "8162cce0c0c7d6e8f9bb1ab5b58c80441ddc3098c2b109f1feacadf328d121b1"
+      "checksum": "15c590a9d68d272b67d9a3426bdfc4d0360528b38923fbab776f63fdf2f26e8e"
     }
   ]
 }
